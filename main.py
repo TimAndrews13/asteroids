@@ -27,8 +27,9 @@ def main():
                 return
             
         screen.fill("black")
-        player.draw(screen)
-        player.update(dt)
+        updatable.update(dt)
+        for shape in drawable:
+            shape.draw(screen)
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
